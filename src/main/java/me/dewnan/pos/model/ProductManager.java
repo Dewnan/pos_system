@@ -78,4 +78,14 @@ public class ProductManager {
         }
         return null;
     }
+
+    public Product getProductByID(int id) {
+        List<Product> products = listProducts();
+        for (Product product : products) {
+            if (product.getId() == id) {
+                return product;
+            }
+        }
+        return null;
+    }
 }
