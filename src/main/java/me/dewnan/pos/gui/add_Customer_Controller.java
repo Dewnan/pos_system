@@ -8,14 +8,10 @@ import javafx.stage.Stage;
 import me.dewnan.pos.model.CustomerManager;
 
 public class add_Customer_Controller {
-    @FXML
-    private TextField name_Field;
-    @FXML
-    private TextField nic_Field;
-    @FXML
-    private TextField address_Field;
-    @FXML
-    private TextField contact_Field;
+    @FXML private TextField name_Field;
+    @FXML private TextField nic_Field;
+    @FXML private TextField address_Field;
+    @FXML private TextField contact_Field;
 
     @FXML
     private void handle_Add(ActionEvent event){
@@ -28,10 +24,13 @@ public class add_Customer_Controller {
         if (name.isEmpty() || nic_String.isEmpty() || address.isEmpty() || contact_String.isEmpty()) {
             show_Alert("Error!: ","Fill in all the Information");
         } else {
+            // Debug info (might remove later)
+            System.out.println("----------------------------------------");
             System.out.println("Name: " + name);
             System.out.println("NIC: "+nic_String);
             System.out.println("Address: "+address);
             System.out.println("contact: "+contact_String);
+            System.out.println('\n');
 
             int nic =0 ;
             int contact = 0;
