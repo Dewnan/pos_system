@@ -74,7 +74,7 @@ public class CustomerManager {
                 String address = rs.getString("address");
                 int contact = rs.getInt("contactNumber");
 
-                return new Customer(name, nic, address, contact);
+                return new Customer(nic, name, address, contact);
             }
 
         } catch (Exception e) {

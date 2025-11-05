@@ -1,3 +1,6 @@
+// This is used in early days to debug and test methods before the GUI.
+// This file might get remove after completion of the GUI.
+
 package me.dewnan.pos;
 import java.util.Scanner;
 

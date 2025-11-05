@@ -1,19 +1,17 @@
 package me.dewnan.pos.gui;
 
-
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class AppController {
 
-    private void openWindow(String fxmlFile, String title) {
+    public static void openWindow(String fxmlFile, String title) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
+            FXMLLoader loader = new FXMLLoader(AppController.class.getResource(fxmlFile));
             Parent root = loader.load();
 
             Stage stage = new Stage();
@@ -23,23 +21,15 @@ public class AppController {
             stage.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
-    @FXML
-    private void handle_Cancel_Button(ActionEvent event){
-        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-        stage.close();
-    }
-
-    @FXML
-    private void open_add_Product_Window() {
-        openWindow("/add_Product_Popup.fxml", "Add Product");
-    }
-
-    @FXML
-    private void open_add_Customer_Window() {
-        openWindow("/add_Customer_Popup.fxml", "Add Customer");
+    public static void show_Alert(String title, String context ,String messege){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(context);
+        alert.setContentText(messege);
+        alert.showAndWait();
     }
 }

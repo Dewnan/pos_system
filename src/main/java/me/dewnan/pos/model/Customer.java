@@ -6,19 +6,19 @@ public class Customer {
     private String address;
     private int contactNumber;
 
-    public Customer (String name, int nic, String address, int contactNumber){
-        this.name = name;
+    public Customer (int nic, String name, String address, int contactNumber){
         this.nic = nic;
+        this.name = name;
         this.address = address;
         this.contactNumber = contactNumber;
     }
 
     //getters
-    public String getName(){
-        return name;
-    }
     public int getNic(){
         return nic;
+    }
+    public String getName(){
+        return name;
     }
     public String getAddress(){
         return address;
@@ -29,7 +29,7 @@ public class Customer {
 
     @Override
     public String toString(){
-        return name + " - " + nic + " - " + address + " - " + contactNumber;
+        return nic + " - " + name + " - " + address + " - " + contactNumber;
     }
 }
 

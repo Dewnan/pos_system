@@ -78,80 +78,12 @@
 
         <!-- INVENTORY TAB -->
         <Tab style="-fx-font-size: 14px; -fx-font-weight: bold;" text="  Inventory  ">
-            <content>
-                <VBox spacing="15.0" style="-fx-background-color: #f5f5f5;">
-                    <padding>
-                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                    </padding>
-                    <!-- Search and Actions -->
-                    <VBox spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
-                        <padding>
-                            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                        </padding>
-                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Product Management" />
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                            <TextField fx:id="inventorySearchField" promptText="Search by product ID or name..." style="-fx-font-size: 14px; -fx-padding: 8; -fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" HBox.hgrow="ALWAYS" />
-                            <Button fx:id="searchInventoryBtn" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="Search" />
-                            <Button fx:id="addProductBtn" onAction="#open_add_Product_Window" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="+ Add Product" />
-                            <Button fx:id="refreshInventoryBtn" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="Refresh" />
-                        </HBox>
-                    </VBox>
-
-                    <!-- Products Table -->
-                    <VBox spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" VBox.vgrow="ALWAYS">
-                        <padding>
-                            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                        </padding>
-                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="All Products" />
-                        <TableView fx:id="inventoryTable" style="-fx-background-color: transparent; -fx-border-color: #ecf0f1; -fx-border-radius: 5;" VBox.vgrow="ALWAYS">
-                            <TableColumn fx:id="invProductIdCol" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Product ID" />
-                            <TableColumn fx:id="invProductNameCol" prefWidth="500.0" text="Product Name" />
-                            <TableColumn fx:id="invPriceCol" prefWidth="150.0" style="-fx-alignment: CENTER-RIGHT;" text="Price" />
-                            <TableColumn fx:id="invQuantityCol" prefWidth="120.0" style="-fx-alignment: CENTER;" text="Stock" />
-                            <TableColumn fx:id="invActionCol" prefWidth="150.0" style="-fx-alignment: CENTER;" text="Actions" />
-                        </TableView>
-                    </VBox>
-                </VBox>
-            </content>
+            <fx:include source="/InventoryTab.fxml"/>
         </Tab>
 
         <!-- CUSTOMERS TAB -->
         <Tab style="-fx-font-size: 14px; -fx-font-weight: bold;" text="  Loyalty Customers  ">
-            <content>
-                <VBox spacing="15.0" style="-fx-background-color: #f5f5f5;">
-                    <padding>
-                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                    </padding>
-                    <!-- Search and Actions -->
-                    <VBox spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
-                        <padding>
-                            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                        </padding>
-                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Customer Management" />
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                            <TextField fx:id="customerSearchField" promptText="Search by NIC or name..." style="-fx-font-size: 14px; -fx-padding: 8; -fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" HBox.hgrow="ALWAYS" />
-                            <Button fx:id="searchCustomerBtn" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="Search" />
-                            <Button fx:id="addCustomerBtn" onAction="#open_add_Customer_Window" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="+ Add Customer" />
-                            <Button fx:id="refreshCustomersBtn" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="Refresh" />
-                        </HBox>
-                    </VBox>
-
-                    <!-- Customers Table -->
-                    <VBox spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" VBox.vgrow="ALWAYS">
-                        <padding>
-                            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                        </padding>
-                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="All Customers" />
-                        <TableView fx:id="customersTable" style="-fx-background-color: transparent; -fx-border-color: #ecf0f1; -fx-border-radius: 5;" VBox.vgrow="ALWAYS">
-                            <TableColumn fx:id="custNicCol" prefWidth="180.0" style="-fx-alignment: CENTER;" text="NIC" />
-                            <TableColumn fx:id="custNameCol" prefWidth="300.0" text="Name" />
-                            <TableColumn fx:id="custAddressCol" prefWidth="280.0" text="Address" />
-                            <TableColumn fx:id="custContactCol" prefWidth="180.0" style="-fx-alignment: CENTER;" text="Contact Number" />
-                            <TableColumn fx:id="custActionCol" prefWidth="100.0" style="-fx-alignment: CENTER;" text="Actions" />
-                        </TableView>
-                    </VBox>
-                </VBox>
-            </content>
+            <fx:include source="/CustomerTab.fxml"/>
         </Tab>
     </TabPane>
 </AnchorPane>

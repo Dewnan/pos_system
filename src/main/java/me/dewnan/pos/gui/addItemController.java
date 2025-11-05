@@ -7,9 +7,8 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import me.dewnan.pos.model.ProductManager;
 
-public class add_Item_Controller {
+public class addItemController {
 
-    @FXML private TextField id_Field;
     @FXML private TextField name_Field;
     @FXML private TextField price_Field;
     @FXML private TextField quantity_Field;
@@ -44,7 +43,6 @@ public class add_Item_Controller {
             pm.addProduct(name,price,quantity);
             show_Alert("Success", name + " added Complete.");
         }
-
     }
 
     @FXML

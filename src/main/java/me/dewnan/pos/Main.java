@@ -1,3 +1,4 @@
+// This file might get remove after completion of the GUI.
 package me.dewnan.pos;
 
 import me.dewnan.pos.db.DatabaseHandler;
