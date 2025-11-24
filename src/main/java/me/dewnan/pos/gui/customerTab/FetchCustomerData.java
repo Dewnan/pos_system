@@ -29,7 +29,6 @@ public class FetchCustomerData {
                             result.getString("name"),
                             result.getString("address"),
                             result.getInt("contactNumber")));
-                    System.out.println("Customer Name from DB: "+result.getString("name")); // Debug Print
                 }
             }
         } catch (SQLException e) {

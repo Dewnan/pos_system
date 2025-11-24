@@ -1,5 +1,6 @@
 package me.dewnan.pos.gui.customerTab;
 
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -22,13 +23,36 @@ public class CustomerTabController {
     @FXML private TableColumn <Customer, Integer> custContactCol;
 
     public void customerTableInitialize(){
+        System.out.println("Refresh Function Triggered. \n");
         custNicCol.setCellValueFactory(new PropertyValueFactory<>("nic"));
         custNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         custAddressCol.setCellValueFactory(new PropertyValueFactory<>("address"));
         custContactCol.setCellValueFactory(new PropertyValueFactory<>("contactNumber"));
 
         ObservableList<Customer> customerList = FetchCustomerData.getAllCustomers();
+        // Display all the Customers at once.
         customersTable.setItems(customerList);
+    }
+
+    // TODO: Implement search function for customer here.
+    @FXML private TextField customerSearchField;
+
+    public void searchCustomer(){
+        System.out.println("Search Function Triggered. \n");
+        // TODO Fix this method, below line will infinitely trigger the search method.
+        //customerSearchField.textProperty().addListener((obs, oldText, newText) -> searchCustomer());
+        String seatchText = customerSearchField.getText().toLowerCase();
+        ObservableList<Customer> allCustomersList = FetchCustomerData.getAllCustomers();
+        ObservableList<Customer> filterdList = FXCollections.observableArrayList(); // to store filtered customer data
+
+        for (Customer customerInList : allCustomersList) {
+            if (String.valueOf(customerInList.getNic()).contains(seatchText) ||
+            customerInList.getName().toLowerCase().contains(seatchText) ||
+            String.valueOf(customerInList.getContactNumber()).contains(seatchText)) {
+                filterdList.add(customerInList);
+            }
+        }
+        customersTable.setItems(filterdList);
     }
 
     @FXML
