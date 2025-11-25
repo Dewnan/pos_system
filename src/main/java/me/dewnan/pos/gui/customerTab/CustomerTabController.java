@@ -22,6 +22,8 @@ public class CustomerTabController {
     @FXML private TableColumn <Customer, String> custAddressCol;
     @FXML private TableColumn <Customer, Integer> custContactCol;
 
+    ObservableList<Customer> customerList;
+
     public void customerTableInitialize(){
         System.out.println("Refresh Function Triggered. \n");
         custNicCol.setCellValueFactory(new PropertyValueFactory<>("nic"));
@@ -29,9 +31,12 @@ public class CustomerTabController {
         custAddressCol.setCellValueFactory(new PropertyValueFactory<>("address"));
         custContactCol.setCellValueFactory(new PropertyValueFactory<>("contactNumber"));
 
-        ObservableList<Customer> customerList = FetchCustomerData.getAllCustomers();
+        customerList = FetchCustomerData.getAllCustomers();
+
         // Display all the Customers at once.
         customersTable.setItems(customerList);
+        // Live update the table with search field changes.
+        customerSearchField.textProperty().addListener((obs, oldText, newText) -> searchCustomer());
     }
 
     // TODO: Implement search function for customer here.
@@ -40,16 +45,15 @@ public class CustomerTabController {
     public void searchCustomer(){
         System.out.println("Search Function Triggered. \n");
         // TODO Fix this method, below line will infinitely trigger the search method.
-        //customerSearchField.textProperty().addListener((obs, oldText, newText) -> searchCustomer());
         String seatchText = customerSearchField.getText().toLowerCase();
-        ObservableList<Customer> allCustomersList = FetchCustomerData.getAllCustomers();
+
         ObservableList<Customer> filterdList = FXCollections.observableArrayList(); // to store filtered customer data
 
-        for (Customer customerInList : allCustomersList) {
-            if (String.valueOf(customerInList.getNic()).contains(seatchText) ||
-            customerInList.getName().toLowerCase().contains(seatchText) ||
-            String.valueOf(customerInList.getContactNumber()).contains(seatchText)) {
-                filterdList.add(customerInList);
+        for (Customer currentCustomer : customerList) {
+            if (String.valueOf(currentCustomer.getNic()).contains(seatchText) ||
+                    currentCustomer.getName().toLowerCase().contains(seatchText) ||
+                    String.valueOf(currentCustomer.getContactNumber()).contains(seatchText)) {
+                filterdList.add(currentCustomer);
             }
         }
         customersTable.setItems(filterdList);
