@@ -24,7 +24,7 @@ public class CustomerTabController {
 
     ObservableList<Customer> customerList;
 
-    public void customerTableInitialize(){
+    public void initialize(){
         System.out.println("Refresh Function Triggered. \n");
         custNicCol.setCellValueFactory(new PropertyValueFactory<>("nic"));
         custNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));

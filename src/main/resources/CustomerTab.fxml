@@ -26,7 +26,7 @@
             <TextField fx:id="customerSearchField" promptText="Search by NIC or Name or contact Number." style="-fx-font-size: 14px; -fx-padding: 8; -fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" HBox.hgrow="ALWAYS" />
             <Button fx:id="searchCustomerBtn" onAction="#searchCustomer" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="Search" />
             <Button fx:id="addCustomerBtn" onAction="#open_add_Customer_Window" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="+ Add Customer" />
-            <Button fx:id="refreshCustomersBtn" onAction="#customerTableInitialize" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="Refresh" />
+            <Button fx:id="refreshCustomersBtn" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;" text="Refresh" />
         </HBox>
     </VBox>
 
